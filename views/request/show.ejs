@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Your reservation</h1>
+    <p>
+        Location: <%= restaurant.name %>
+    </p>
+    <p>
+        Under this information:
+        <ul>
+            <li>
+                Name: <%= request.name %>
+            </li>
+            <li>
+                Email: <%= request.email %>
+            </li>
+            <li>
+                Phone Number: <%= request.pnumber %>
+            </li>
+            <li>
+                Date: <%= new Date(request.date).toLocaleString() %>
+            </li>
+            <li>
+                Size: <%= request.size %>
+            </li>
+        </ul>
+    </p>
+    
+</body>
+</html>

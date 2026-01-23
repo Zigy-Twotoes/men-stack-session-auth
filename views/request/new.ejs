@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Enter your reservation information</h1>
+    <form action="/request/<%= restaurant._id %>" method="POST">
+        <label for="name">Name:</label>
+        <input type="text" name="name" id="name" required />
+        <label for="email">Email:</label>
+        <input type="text" name="email" id="email" required />
+        <label for="pnumber">Phone Number:</label>
+        <input type="tel" id="pnumber" name="pnumber"
+            placeholder="(123) 456-7890"
+            required />
+        <input type="datetime-local" name="date" id="date" min="<%= now %>" />
+        <label for="size">Number of guests:</label>
+        <input type="number" name="size" id="size" required /> 
+        <label for="request">Special Requests:</label>
+        <textarea name="request" id="request" rows="5" cols="50" placeholder="Type here..."></textarea>
+        <button type="submit">Request Your Seats</button>
+    </form>
+</body>
+</html>

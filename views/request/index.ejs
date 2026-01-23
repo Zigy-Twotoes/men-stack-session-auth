@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose a location</title>
+</head>
+<body>
+    <h1>Choose a location</h1>
+    <ul>
+        <% allRestaurants.forEach(element => { %>
+         <li><a href="/request/<%= element._id %>"><%= element.name %></a><br>Address:<%= element.address %></li>
+        <% }) %>
+    </ul>
+</body>
+</html>

@@ -8,6 +8,15 @@ const bcrypt = require("bcrypt");
 router.get("/sign-up", (req, res) => {
   res.render("auth/sign-up.ejs");
 });
+router.get('/sign-in', (req, res) => {
+    res.render('auth/sign-in.ejs');
+});
+
+router.get("/sign-out", (req, res) => {
+  req.session.destroy(() =>{
+        res.redirect("/");
+  });  
+});
 
 router.post("/sign-up", async (req, res) => {
   const userInDatabase = await User.findOne({ username: req.body.username });
@@ -20,7 +29,7 @@ router.post("/sign-up", async (req, res) => {
   const hashedPassword = bcrypt.hashSync(req.body.password, 10);
   req.body.password = hashedPassword;
   const newUser = await User.create (req.body)
-  res.send(newUser)
+  res.redirect('/auth/sign-in')
 });
 
 router.post('/sign-in', async (req, res) => {
@@ -44,15 +53,6 @@ router.post('/sign-in', async (req, res) => {
     });
 });
 
-router.get('/sign-in', (req, res) => {
-    res.render('auth/sign-in.ejs');
-});
-
-router.get("/sign-out", (req, res) => {
-  req.session.destroy(() =>{
-        res.redirect("/");
-  });  
-});
 
 
 

@@ -2,11 +2,11 @@ const dotenv = require("dotenv");
 dotenv.config();
 const express = require("express");
 const app = express();
-
 const methodOverride = require("method-override");
 const morgan = require("morgan");
 const port = process.env.PORT ? process.env.PORT : "3000";
 const authController = require('./controllers/auth.js')
+const requestController = require('./controllers/request.js')
 const session = require('express-session');
 const MongoStore = require("connect-mongo");
 
@@ -28,6 +28,8 @@ app.use(
         }),
     })
 );
+app.use('/auth', authController)
+app.use('/request', requestController)
 
 
 
@@ -39,14 +41,7 @@ app.get('/', (req, res) => {
         user: req.session.user,
     });
 });
-app.use('/auth', authController)
-app.get("/vip-lounge", (req, res) => {
-  if (req.session.user) {
-    res.send(`Welcome to the party ${req.session.user.username}.`);
-  } else {
-    res.send("Sorry, no guests allowed.");
-  };
-});
+
 
 
 
